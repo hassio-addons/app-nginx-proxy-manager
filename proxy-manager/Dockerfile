@@ -9,7 +9,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 COPY patches/*.patch /usr/src/
 
 # Setup base
-ARG CERTBOT_VERSION="5.10.0"
+ARG CERTBOT_VERSION="5.11.0"
 ARG NGINX_PROXY_MANAGER_VERSION="v2.17.1"
 # hadolint ignore=DL3003,DL3042
 RUN \
