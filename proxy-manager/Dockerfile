@@ -16,13 +16,13 @@ RUN \
     apt-get update \
     \
     && apt-get install -y --no-install-recommends \
-        apache2-utils=2.4.71-1~deb13u1 \
+        apache2-utils=2.4.72-1~deb13u1 \
         libcap2-bin=1:2.75-10+deb13u1+b3 \
     # logrotate has been rebuilt on aarch64 but not amd64, so its version
     # carries a binNMU suffix on one architecture only. Match the Debian
     # revision and let the suffix vary.
         logrotate=3.22.0-1* \
-        openssl=3.5.9-1~deb13u1 \
+        openssl=3.5.10-1~deb13u1 \
         python3=3.13.5-1 \
         python3-venv=3.13.5-1 \
     \
@@ -31,7 +31,7 @@ RUN \
         git=1:2.47.3-0+deb13u1 \
         gnupg=2.4.7-21+deb13u1 \
         libffi-dev=3.4.8-2 \
-        libssl-dev=3.5.9-1~deb13u1 \
+        libssl-dev=3.5.10-1~deb13u1 \
         patch=2.8-2+deb13u1 \
         python3-dev=3.13.5-1 \
     \
