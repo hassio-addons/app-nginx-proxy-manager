@@ -8,6 +8,7 @@ declare directory
 declare file
 declare id
 declare prefix
+declare secret
 
 mkdir -p \
     /config/access \
@@ -47,6 +48,16 @@ touch /var/log/nginx/error.log \
     || bashio::exit.nok "Could not create the Nginx error log"
 chmod 644 /var/log/nginx/error.log \
     || bashio::exit.nok "Could not set permissions on the Nginx error log"
+
+# The Manager limits login attempts per client, and Nginx tells it who that is.
+# It only believes that together with this secret, which both get at each start.
+secret=$(openssl rand -hex 32) \
+    || bashio::exit.nok "Could not create the secret for the Manager"
+sed -i -E "s#(X-NPM-Peer-Secret +)\"[^\"]*\"#\1\"${secret}\"#" \
+    /etc/nginx/conf.d/production.conf \
+    || bashio::exit.nok "Could not give the secret to Nginx"
+printf "%s" "${secret}" > /run/s6/container_environment/NPM_PEER_SECRET \
+    || bashio::exit.nok "Could not give the secret to the Manager"
 
 # The app writes a host's Nginx configuration only when that host is saved, so
 # an update that changes where the logs go leaves every existing host pointing
