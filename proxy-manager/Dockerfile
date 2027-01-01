@@ -89,9 +89,9 @@ RUN \
     && rm -rf node_modules \
     \
     && mkdir -p /opt/nginx-proxy-manager/frontend \
-    && cp -r /app/frontend/dist/. /opt/nginx-proxy-manager/frontend/ \
+    && cp -R /app/frontend/dist/. /opt/nginx-proxy-manager/frontend/ \
     \
-    && cp -r /app/backend/. /opt/nginx-proxy-manager/ \
+    && cp -R /app/backend/. /opt/nginx-proxy-manager/ \
     \
     && sed -i "s#\"version\": \"[^\"]*\"#\"version\": \"${NGINX_PROXY_MANAGER_VERSION#v}\"#" \
         /opt/nginx-proxy-manager/package.json \
@@ -103,7 +103,7 @@ RUN \
     && rm -rf /opt/nginx-proxy-manager/config \
     \
     && rm -f -r /etc/nginx \
-    && cp -r /app/docker/rootfs/etc/nginx /etc/nginx \
+    && cp -R /app/docker/rootfs/etc/nginx /etc/nginx \
     && rm -f /etc/nginx/conf.d/dev.conf \
     \
     # Upstream renders the web interface configuration at every start from a
