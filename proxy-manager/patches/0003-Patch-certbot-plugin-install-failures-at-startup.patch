@@ -7,7 +7,7 @@ Upstream retries its whole startup chain every second when any step
 rejects, and a Certbot DNS plugin that cannot be installed rejects on
 every pass. With pip's cache disabled that re-downloads the plugin and
 all of its dependencies on each attempt, tens of gigabytes per hour,
-while the add-on gives no sign that anything is wrong.
+while the app gives no sign that anything is wrong.
 
 Logs the failure once per start and lets the rest of the app come up.
 Certificate operations for that provider still fail, visibly, when they

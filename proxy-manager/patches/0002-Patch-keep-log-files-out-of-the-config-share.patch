@@ -4,7 +4,7 @@ Date: Thu, 24 Sep 2026 16:27:28 +0200
 Subject: [PATCH 2/3] Patch keep log files out of the config share
 
 Upstream writes every log next to the user's data, which for this
-add-on means the /config share that Home Assistant backs up and that
+app means the /config share that Home Assistant backs up and that
 lives on the same partition as everything else. A busy proxy can grow
 those files without bound.
 
@@ -12,12 +12,12 @@ Two destinations replace it:
 
   - The per-host access and error logs, plus the backend log, move to
     /var/log/nginx-proxy-manager. That is the container's own writable
-    layer, so it never reaches a backup and every add-on update starts
+    layer, so it never reaches a backup and every app update starts
     it empty. The Logs viewer added upstream in v2.16.0 reads these
     paths, so it keeps working.
 
   - The global and fallback logs, which no part of the UI reads, go to
-    the container's stdout and show up in the add-on log.
+    the container's stdout and show up in the app log.
 
 The logrotate rules that ship with these files switch from a weekly
 schedule to a size cap, since the app runs logrotate on a timer rather
